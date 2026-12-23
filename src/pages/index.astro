@@ -1,0 +1,651 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import desktop from '../assets/desktop.png';
+import closed from '../assets/closed.png';
+import dock from '../assets/dock.png';
+import setup from '../assets/setup.png';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/*.png', { eager: true });
+const shot = (name: string) => shots[`../assets/${name}.png`].default;
+
+const repo = 'https://github.com/Rover1218/PixelPerch';
+const latest = `${repo}/releases/latest/download`;
+const store = 'https://apps.microsoft.com/detail/9P2959VB9726';
+
+const features = [
+  {
+    img: 'music',
+    title: 'Music, with lyrics',
+    body: 'Whatever is playing on your PC, with a seek bar and volume. Synced lyrics are optional, and they can show on the closed island too.',
+  },
+  {
+    img: 'search',
+    title: 'Search from anywhere',
+    body: 'Press Alt+Space to find apps, settings and files. Before you type, it lists the last 10 things you opened.',
+  },
+  {
+    img: 'clipboard',
+    title: 'Clipboard history',
+    body: 'Text, links, images and files you copied. Paste them again, pin them, search them or drag them out.',
+  },
+  {
+    img: 'shelf',
+    title: 'A shelf for files',
+    body: 'Drop files on the island, go to another folder or app, and drag them out again as a copy or a move.',
+  },
+  {
+    img: 'calendar',
+    title: 'Reminders in plain words',
+    body: 'Type “call mum 6pm” and the island tells you at 6pm. Google Calendar, Outlook and Todoist can show here too.',
+  },
+  {
+    img: 'controls',
+    title: 'Quick controls',
+    body: 'Volume, brightness, Wi-Fi, Bluetooth and night light. The sound page has a separate volume for every app.',
+  },
+];
+
+const tabList = [
+  { img: 'widgets', name: 'Widgets', what: 'Weather, drives and a timer' },
+  { img: 'ai', name: 'AI', what: 'ChatGPT, Claude, Gemini and more in one click' },
+  { img: 'notes', name: 'Notes', what: 'Write it down, it saves itself' },
+  { img: 'wallpapers', name: 'Wallpapers', what: 'By mood, or a new one every day' },
+  { img: 'tools', name: 'Tools', what: 'Screenshots and file conversion' },
+  { img: 'taskmgr', name: 'Task Manager', what: 'CPU, memory, GPU, and ending an app' },
+  { img: 'screentime', name: 'Screen time', what: 'Minutes per app, today and this week' },
+  { img: 'notifications', name: 'Notifications', what: 'The same list Windows keeps' },
+];
+const strip = ['Music', 'Search', 'AI', 'Calendar', 'Todo', 'Notes', 'File shelf', 'Widgets', 'Wallpapers', 'Tools', 'Task Manager', 'Screen time', 'Clipboard', 'Notifications', 'Quick Controls'];
+
+const installs = {
+  win11: [
+    { label: 'Setup file, free on GitHub', file: 'PixelPerch-Setup.exe', href: `${latest}/PixelPerch-Setup.exe` },
+    { label: 'Microsoft Store, 1.99 USD once', file: 'Same app, signed by Microsoft', href: store, cta: 'Open Store' },
+  ],
+  win10: [
+    { label: 'Setup file, free on GitHub (version 2004 or later)', file: 'PixelPerch-Setup.exe', href: `${latest}/PixelPerch-Setup.exe` },
+    { label: 'Microsoft Store, 1.99 USD once', file: 'Same app, signed by Microsoft', href: store, cta: 'Open Store' },
+  ],
+  arm: [
+    { label: 'Setup file for Snapdragon and other ARM PCs', file: 'PixelPerch-Setup-arm64.exe', href: `${latest}/PixelPerch-Setup-arm64.exe` },
+  ],
+  portable: [
+    { label: 'Portable, x64', file: 'PixelPerch-portable-x64.zip', href: `${latest}/PixelPerch-portable-x64.zip` },
+    { label: 'Portable, ARM64', file: 'PixelPerch-portable-arm64.zip', href: `${latest}/PixelPerch-portable-arm64.zip` },
+  ],
+};
+
+const modes = [
+  { key: 'clock', name: 'Clock', tone: 'accent', shows: 'Time and date', best: 'Handy if the dock has replaced your taskbar clock. It can be made up to 150% bigger.' },
+  { key: 'line', name: 'Thin line', tone: 'cyan', shows: 'A slim bar', best: 'Marks where the island is without showing anything else.' },
+  { key: 'shape', name: 'Empty pill', tone: 'green', shows: 'The shape only', best: 'Keeps the look of the island with no numbers to glance at.' },
+  { key: 'hidden', name: 'Hidden', tone: 'dim', shows: 'Nothing', best: 'Gone until you point at it, which suits OLED screens.' },
+];
+
+const concepts = [
+  { term: 'Island', def: 'The pill at the top of the screen. Point at it, or click it if you prefer, and it opens into a panel.' },
+  { term: 'Tab', def: 'One page inside the open island, such as Music or Notes. Each can be switched on or off in Settings.' },
+  { term: 'Shelf', def: 'A resting place for files on the move. It remembers where they are and never copies them itself.' },
+  { term: 'Popup', def: 'A short message in the island for volume, brightness, Caps Lock, a reminder or a new notification.' },
+  { term: 'Dock', def: 'An optional glass bar that takes the place of the Windows taskbar, on any edge of any screen.' },
+  { term: 'Preview', def: 'Select a file in Explorer and press Space to look inside it. Space or Esc closes it again.' },
+];
+
+const tips = [
+  'Seeing every notification twice? Turn off “Show notification banners” in Windows Settings, System, Notifications.',
+  'The dock is off at first. Switch it on in Settings, Taskbar, once the island feels familiar.',
+  'Alt+Space normally opens a window’s menu. Pick another key for search in Settings if you miss it.',
+  'Press Ctrl+Print Screen, then drag over an area or click a window to capture just that.',
+  'Use one copy only, from the Store or from GitHub. Each keeps its own settings.',
+  'Export a backup from Settings, Data & about, and keep it private. Anyone with the file can read your notes.',
+];
+
+const guides = [
+  { img: 'setup', tag: 'Install', title: 'Setup, step by step', desc: 'The Windows warning, the one permission, and the portable copy.', href: `${repo}#install` },
+  { img: 'calendar', tag: 'Reminders', title: 'Write a reminder', desc: 'The phrases it understands, from “tea in 5 min” to “report friday 10am”.', href: `${repo}#reminders` },
+  { img: 'tools', tag: 'Tools', title: 'Convert files', desc: 'Which pictures, sound, video and documents turn into what.', href: `${repo}#convert-files` },
+  { img: 'shelf', tag: 'Files', title: 'Use the file shelf', desc: 'How Copy and Move behave when you drag a file back out.', href: `${repo}#the-file-shelf` },
+  { img: 'desktop', tag: 'Dock', title: 'Set up the dock', desc: 'Screens, edges, tray icons and how to get the taskbar back.', href: `${repo}#the-dock` },
+  { img: 'clipboard', tag: 'Privacy', title: 'Where your data lives', desc: 'Every file it keeps on your PC, and for how long.', href: `${repo}#your-data` },
+];
+
+const faqs = [
+  { q: 'What is PixelPerch?', a: 'PixelPerch is an open-source app that adds a Dynamic Island style panel to the top of a Windows screen, plus an optional dock that can replace the taskbar. It is written in Rust and released under the MIT licence.' },
+  { q: 'Is PixelPerch free?', a: 'Yes, the version on GitHub is free. The Microsoft Store version costs 1.99 USD once. It is the same app with the same features; the Store signs it and keeps it updated for you.' },
+  { q: 'Does it work on Windows 10?', a: 'Yes, from Windows 10 version 2004, since PixelPerch 1.4.0. Windows 10 does not blur what is behind the island, so the glass becomes a see-through tint. Windows 10 and ARM64 support are both first versions.' },
+  { q: 'Why does Windows say it protected my PC?', a: 'The setup file is not signed with a paid certificate, so SmartScreen warns about it. Check that your download came from the Rover1218/PixelPerch releases page before you choose More info and Run anyway. The Store version shows no warning.' },
+  { q: 'How much memory does it use?', a: 'The project says it usually takes 15 to 40 MB of memory and next to no processor time. The download is about 3 MB.' },
+  { q: 'Does PixelPerch track me?', a: 'The project says there is no account and no tracking, and that your data stays in one folder on your PC. A few features do go online, such as weather, wallpapers, lyrics, linked calendars and update checks.' },
+  { q: 'Will it get in the way of games?', a: 'It hides for games and fullscreen videos, and shrinks to a thin line over maximised windows.' },
+  { q: 'How do I uninstall it?', a: 'Open Windows Settings, Apps, Installed apps, choose PixelPerch and then Uninstall. The GitHub version lets you keep or delete your settings. The Store version always removes them, screenshots included.' },
+];
+
+const title = 'PixelPerch: Dynamic Island and Dock for Windows';
+const description = 'Learn PixelPerch, the free open-source Dynamic Island and glass dock for Windows 11 and 10. See every tab, how to install it, tips and answers to common questions.';
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PixelPerch Guide', url: 'https://pixelperch.org' },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'PixelPerch',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Windows 11, Windows 10',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    license: 'https://opensource.org/licenses/MIT',
+    author: { '@type': 'Person', name: 'Rover1218', url: 'https://github.com/Rover1218' },
+    sameAs: repo,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <a class="pill" href={repo} target="_blank" rel="noopener">
+        <span class="dot"></span> Free &amp; open source · MIT · 2k+ stars <span class="arrow">→</span>
+      </a>
+      <h1>
+        A Dynamic Island<br />
+        <span class="grad">for your Windows PC.</span>
+      </h1>
+      <p class="lede">
+        PixelPerch puts music, search, clipboard, reminders and quick settings in one small pill at the top
+        of your screen. This is an unofficial guide to what it does and how to set it up.
+      </p>
+      <div class="cta-row">
+        <a href="#install" class="btn btn-primary">Install PixelPerch</a>
+        <a href="#what" class="btn btn-ghost">How it works</a>
+      </div>
+      <p class="quick">Windows 11 and 10 <i></i> x64 and ARM64 <i></i> about 3 MB</p>
+      <div class="shot">
+        <Image src={desktop} alt="A Windows desktop with the PixelPerch island open on the Music tab at the top and its dock along the bottom" widths={[640, 960, 1280, 1650]} sizes="(max-width: 1130px) 94vw, 1080px" loading="eager" fetchpriority="high" quality={86} />
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB STRIP -->
+  <section class="strip" aria-label="Tabs in the island">
+    <div class="marquee">
+      <div class="track">
+        {strip.map((n) => <span class="agent-chip">{n}</span>)}
+        {strip.map((n) => <span class="agent-chip" aria-hidden="true">{n}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT -->
+  <section class="section" id="what">
+    <div class="container what">
+      <div class="section-head">
+        <span class="eyebrow">What is PixelPerch</span>
+        <h2>One small app at the edge of your screen.</h2>
+        <p>
+          On a phone, the Dynamic Island shows what is going on right now. PixelPerch brings that idea to
+          Windows, then adds the small tools you would normally open five windows for.
+        </p>
+      </div>
+      <div class="arch card" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on small screens">
+        <svg viewBox="0 0 900 330" class="arch-svg" aria-labelledby="arch-t arch-d" role="img">
+          <title id="arch-t">How PixelPerch fits together</title>
+          <desc id="arch-d">You use the island, the dock and the file preview. One app on your PC runs all three and keeps its data in a local folder. A few features contact online services: update checks, weather, wallpapers, lyrics and linked calendars.</desc>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f8bb8"/></marker>
+          </defs>
+          <g font-family="Geist Variable, sans-serif" font-size="14">
+            <text x="40" y="34" class="cap">WHAT YOU SEE</text>
+            <rect x="40" y="52" width="180" height="64" rx="12" class="box"/>
+            <text x="60" y="80" class="t">Island</text><text x="60" y="100" class="s">point at the pill</text>
+            <rect x="40" y="136" width="180" height="64" rx="12" class="box"/>
+            <text x="60" y="164" class="t">Dock</text><text x="60" y="184" class="s">optional, off at first</text>
+            <rect x="40" y="220" width="180" height="64" rx="12" class="box"/>
+            <text x="60" y="248" class="t">File preview</text><text x="60" y="268" class="s">Space in Explorer</text>
+            <path d="M222 84C278 84 270 168 326 168M222 168H326M222 252C278 252 270 168 326 168" class="ln"/>
+            <path d="M318 168H327" class="ln" marker-end="url(#ah)"/>
+            <text x="354" y="34" class="cap on">YOUR PC</text>
+            <rect x="330" y="52" width="250" height="232" rx="16" fill="#ecebfd" stroke="#5746e8" stroke-opacity=".5"/>
+            <text x="354" y="86" class="t" font-size="17">pixelperch.exe</text>
+            <text x="354" y="108" class="s">one file, written in Rust</text>
+            <rect x="354" y="128" width="202" height="38" rx="9" class="box"/><text x="372" y="152" class="t2">Settings and notes</text>
+            <rect x="354" y="176" width="202" height="38" rx="9" class="box"/><text x="372" y="200" class="t2">Clipboard history</text>
+            <rect x="354" y="224" width="202" height="38" rx="9" class="box"/><text x="372" y="248" class="t2">Screen time, 14 days at most</text>
+            <path d="M582 168H652" class="ln" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+            <text x="660" y="34" class="cap">ONLINE, WHEN USED</text>
+            <rect x="660" y="52" width="200" height="38" rx="9" class="box"/><text x="680" y="76" class="t2">Update checks</text>
+            <rect x="660" y="100" width="200" height="38" rx="9" class="box"/><text x="680" y="124" class="t2">Weather</text>
+            <rect x="660" y="148" width="200" height="38" rx="9" class="box"/><text x="680" y="172" class="t2">Wallpapers</text>
+            <rect x="660" y="196" width="200" height="38" rx="9" class="box"/><text x="680" y="220" class="t2">Lyrics</text>
+            <rect x="660" y="244" width="200" height="38" rx="9" class="box"/><text x="680" y="268" class="t2">Linked calendars</text>
+          </g>
+        </svg>
+      </div>
+      <div class="what-points">
+        <div><b>Light.</b><p>The project says it usually takes 15 to 40 MB of memory, with next to no processor time.</p></div>
+        <div><b>Private.</b><p>No account and no tracking, says the project. What it keeps stays in one folder on your PC.</p></div>
+        <div><b>Out of the way.</b><p>It hides for games and fullscreen videos, and thins to a line over maximised windows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section alt" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>The things you reach for all day.</h2>
+        <p>Six tabs that replace a trip to another window.</p>
+      </div>
+      <div class="feature-grid">
+        {features.map((f) => (
+          <article class="feature card">
+            <Image src={shot(f.img)} alt={`The ${f.title.toLowerCase()} view in the PixelPerch island`} widths={[400, 640, 960]} sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 380px" />
+            <div class="feature-text">
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <section class="section" id="tabs">
+    <div class="container agents-wrap">
+      <div class="section-head">
+        <span class="eyebrow">More tabs</span>
+        <h2>Pick a tab, see what it does.</h2>
+        <p>Keep the ones you like and switch the rest off in Settings.</p>
+        <div class="viewer" id="viewer">
+          {tabList.map((t, i) => (
+            <Image src={shot(t.img)} alt={`${t.name} tab: ${t.what}`} widths={[480, 960]} sizes="(max-width: 860px) 94vw, 540px" hidden={i !== 0} data-view={t.img} />
+          ))}
+        </div>
+      </div>
+      <div class="agent-table card">
+        {tabList.map((t, i) => (
+          <button type="button" class="agent-row" data-show={t.img} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="viewer">
+            <span class="agent-name">{t.name}</span>
+            <span class="agent-login">{t.what}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="section alt" id="install">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Install</span>
+        <h2>Running in about a minute.</h2>
+        <p>Choose your PC. Every link goes straight to the project’s own GitHub releases or its Store page.</p>
+      </div>
+      <div class="install card">
+        <div class="tabs" role="tablist" aria-label="Your PC">
+          <button role="tab" aria-selected="true" aria-controls="p-win11" id="t-win11">Windows 11</button>
+          <button role="tab" aria-selected="false" aria-controls="p-win10" id="t-win10" tabindex="-1">Windows 10</button>
+          <button role="tab" aria-selected="false" aria-controls="p-arm" id="t-arm" tabindex="-1">ARM64</button>
+          <button role="tab" aria-selected="false" aria-controls="p-portable" id="t-portable" tabindex="-1">Portable</button>
+        </div>
+        <div class="install-main">
+          <div>
+            {Object.entries(installs).map(([key, list], i) => (
+              <div class="panel" role="tabpanel" id={`p-${key}`} aria-labelledby={`t-${key}`} hidden={i !== 0}>
+                {list.map((item) => (
+                  <div class="cmd">
+                    <span class="cmd-label">{item.label}</span>
+                    <div class="cmd-line">
+                      <span class="file">{item.file}</span>
+                      <a class="get" href={item.href} target="_blank" rel="noopener" aria-label={`${'cta' in item ? item.cta : 'Download'}: ${item.file}`}>{'cta' in item ? item.cta : 'Download'}</a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <Image class="setup-img" src={setup} alt="The PixelPerch setup window with a folder choice, a notifications switch and an Install button" widths={[390, 780]} sizes="(max-width: 700px) 90vw, 360px" />
+        </div>
+        <div class="install-foot">
+          <div class="step"><span>1</span>Download and open the setup file</div>
+          <div class="step"><span>2</span>If Windows warns you, check the source, then More info and Run anyway</div>
+          <div class="step"><span>3</span>Click Install, then point at the pill</div>
+        </div>
+      </div>
+      <p class="install-note">Smart App Control can block the setup file completely. In that case, use the <a href={store} target="_blank" rel="noopener">Store version</a>.</p>
+    </div>
+  </section>
+
+  <!-- CLOSED ISLAND -->
+  <section class="section" id="closed">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The closed island</span>
+        <h2>Decide how much you see when nothing is playing.</h2>
+        <p>Four looks, chosen in Settings. You can open the island by pointing, by clicking or with a key.</p>
+      </div>
+      <Image class="wide" src={closed} alt="The closed PixelPerch island, a small pill showing the time and date" widths={[480, 960]} sizes="(max-width: 1180px) 94vw, 1132px" />
+      <div class="modes">
+        {modes.map((m) => (
+          <article class={`mode card tone-${m.tone}`}>
+            <div class={`demo ${m.key}`} aria-hidden="true"><span>{m.key === 'clock' && '6:44 PM'}</span></div>
+            <h3>{m.name}</h3>
+            <dl><div><dt>Shows</dt><dd>{m.shows}</dd></div></dl>
+            <p>{m.best}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPTS / DOCK -->
+  <section class="section alt" id="dock">
+    <div class="container concepts-wrap">
+      <div class="section-head">
+        <span class="eyebrow">Core concepts</span>
+        <h2>Six words, from the island to the dock.</h2>
+        <p>Learn these and every page in Settings makes sense.</p>
+      </div>
+      <Image class="wide" src={dock} alt="The PixelPerch dock with the Start button, app icons, tray, battery and clock" widths={[480, 960]} sizes="(max-width: 1180px) 94vw, 1132px" />
+      <dl class="concepts">
+        {concepts.map((c, i) => (
+          <div class="concept">
+            <dt><span class="num">{String(i + 1).padStart(2, '0')}</span>{c.term}</dt>
+            <dd>{c.def}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="section" id="tips">
+    <div class="container tips-wrap">
+      <div class="section-head">
+        <span class="eyebrow">Tips</span>
+        <h2>Small settings worth knowing.</h2>
+      </div>
+      <ol class="tips">
+        {tips.map((t) => <li>{t}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="section alt" id="guides">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Guides</span>
+        <h2>Go deeper in the project’s docs.</h2>
+        <p>Each card opens the matching part of the PixelPerch readme on GitHub.</p>
+      </div>
+      <div class="guide-grid">
+        {guides.map((g) => (
+          <a class="guide card" href={g.href} target="_blank" rel="noopener">
+            <Image src={shot(g.img)} alt="" widths={[400, 780]} sizes="(max-width: 640px) 92vw, (max-width: 960px) 46vw, 380px" />
+            <div class="guide-text">
+              <span class="gtag">{g.tag}</span>
+              <h3>{g.title}</h3>
+              <p>{g.desc}</p>
+              <span class="soon">Read on GitHub ↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions people ask first.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}<span class="plus" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-final">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Give the top of your screen a job.</h2>
+        <p>Install PixelPerch, point at the pill, and turn off whatever you don’t need.</p>
+        <div class="cta-row">
+          <a href="#install" class="btn btn-primary">Install PixelPerch</a>
+          <a href={repo} class="btn btn-ghost" target="_blank" rel="noopener">Read the source ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs [role="tab"]'));
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((b) => {
+      const on = b === t;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(b.getAttribute('aria-controls')!);
+      if (p) p.hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(n);
+      n.focus();
+    });
+  });
+  // Tab explorer: swap the picture
+  const rows = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-show]'));
+  rows.forEach((r) => r.addEventListener('click', () => {
+    rows.forEach((x) => x.setAttribute('aria-pressed', String(x === r)));
+    document.querySelectorAll<HTMLElement>('[data-view]').forEach((v) => { v.hidden = v.dataset.view !== r.dataset.show; });
+  }));
+</script>
+
+<style>
+  /* HERO */
+  .hero { position: relative; padding: 88px 0 40px; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(600px 320px at 50% -40px, rgba(87, 70, 232, 0.16), transparent 70%),
+      radial-gradient(500px 300px at 85% 30%, rgba(255, 160, 140, 0.18), transparent 70%);
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(87,70,232,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(87,70,232,0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 20%, #000 30%, transparent 75%);
+  }
+  .hero-inner { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px;
+    border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, 0.8);
+    font-size: 13.5px; color: var(--muted); transition: border-color .15s, color .15s;
+  }
+  .pill:hover { color: var(--text); border-color: #a9a5d6; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(20, 128, 79, 0.15); }
+  .pill .arrow { color: var(--dim); }
+  .hero h1 { font-size: clamp(35px, 7.6vw, 88px); letter-spacing: -0.045em; margin: 28px 0 22px; font-weight: 700; }
+  .grad { background: linear-gradient(92deg, #4a3be0 0%, #7a3fe0 50%, #c2417f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { max-width: 640px; color: var(--muted); font-size: clamp(17px, 2vw, 19.5px); }
+  .cta-row { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; justify-content: center; }
+  .quick { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; color: var(--dim); font-size: 14.5px; }
+  .quick i { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+  .shot { margin-top: 56px; width: 100%; max-width: 1080px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 90px -40px rgba(60, 40, 150, 0.5); }
+  .shot img { width: 100%; }
+
+
+  /* STRIP */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; margin-top: 40px; background: var(--bg-2); }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; gap: 12px; width: max-content; animation: scroll 40s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .agent-chip { font-family: var(--mono); font-size: 13.5px; color: var(--muted); padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+
+  /* WHAT */
+  .section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .arch { background: var(--bg-2); padding: 28px; overflow-x: auto; }
+  .arch-svg { min-width: 760px; width: 100%; height: auto; }
+  .what-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+  .what-points b { font-size: 17px; }
+  .what-points p { color: var(--muted); margin-top: 6px; }
+  @media (max-width: 760px) { .what-points { grid-template-columns: 1fr; gap: 22px; } }
+
+  /* FEATURES */
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { overflow: hidden; transition: border-color .2s, transform .2s; }
+  .feature:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .feature img, .guide img { width: 100%; aspect-ratio: 960 / 450; object-fit: cover; object-position: top; }
+  .feature-text { padding: 22px 24px 26px; }
+  .feature h3 { font-size: 19px; margin-bottom: 8px; }
+  .feature p { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 960px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .feature-grid { grid-template-columns: 1fr; } }
+
+  /* AGENTS */
+  .agents-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .agents-wrap .section-head { margin-bottom: 0; position: sticky; top: 100px; }
+  .agent-table { padding: 8px; }
+  .viewer { margin-top: 28px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); aspect-ratio: 960 / 450; background: var(--panel-2); }
+  .viewer img { width: 100%; }
+  .agent-row { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 10px; }
+  .agent-row:hover { background: var(--bg-2); }
+  .agent-row[aria-pressed='true'] { background: var(--accent-soft); }
+  .agent-row[aria-pressed='true'] .agent-name { color: var(--accent-2); }
+  .agent-name { flex: none; font-weight: 550; }
+  .agent-login { font-size: 14.5px; color: var(--muted); text-align: right; }
+  @media (max-width: 860px) {
+    .agents-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .agents-wrap .section-head { position: static; }
+  }
+
+  /* INSTALL */
+  .install { max-width: 940px; margin: 0 auto; overflow: hidden; }
+  .tabs { display: flex; gap: 4px; padding: 8px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .tabs button { flex: none; background: transparent; border: 0; color: var(--muted); padding: 9px 16px; border-radius: 8px; font: inherit; font-size: 14.5px; cursor: pointer; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected='true'] { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .panel { padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 480px) { .panel { padding: 16px; } }
+  .cmd-label { display: block; font-size: 13px; color: var(--dim); margin-bottom: 7px; }
+  .cmd-line { display: flex; align-items: center; gap: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 8px 16px; font-size: 14px; }
+  .file { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 550; }
+  .get { flex: none; padding: 7px 14px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 560; transition: background .15s; }
+  .get:hover { background: var(--accent-2); }
+  .install-main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: center; }
+  .setup-img { margin: 22px 22px 22px 0; width: calc(100% - 22px); border-radius: 10px; }
+  .install-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 20px 22px; border-top: 1px solid var(--line); background: var(--bg-2); }
+  .step { display: flex; gap: 10px; font-size: 14px; color: var(--muted); align-items: flex-start; }
+  .step span { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); font-family: var(--mono); font-size: 12px; }
+  .install-note { text-align: center; color: var(--dim); font-size: 14px; margin-top: 20px; }
+  .install-note a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .install-foot, .install-main { grid-template-columns: minmax(0, 1fr); } .setup-img { margin: 0 16px 16px; width: calc(100% - 32px); } }
+
+  /* MODES */
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .mode { padding: 24px; }
+  .tone-green { --tone: var(--green); }
+  .tone-dim { --tone: var(--dim); }
+  .tone-cyan { --tone: var(--cyan); }
+  .tone-accent { --tone: var(--accent); }
+  .mode h3 { font-size: 18px; margin-bottom: 16px; }
+  .mode dl { margin: 0 0 16px; display: grid; gap: 8px; }
+  .mode dl div { display: flex; justify-content: space-between; font-size: 14px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+  .mode dt { color: var(--dim); }
+  .mode dd { margin: 0; font-size: 14px; font-weight: 550; color: var(--tone); }
+  .mode p { color: var(--muted); font-size: 14.5px; }
+  .wide { width: 100%; border-radius: var(--radius); margin-bottom: 16px; }
+  .demo { height: 64px; margin: -24px -24px 22px; border-radius: 13px 13px 0 0; background: linear-gradient(100deg, #4b3a86, #8d5590 70%, #d58c97); display: flex; justify-content: center; align-items: flex-start; }
+  .demo span { display: block; background: #1a1730; color: #fff; }
+  .demo.clock span { padding: 5px 18px 7px; border-radius: 0 0 12px 12px; font-size: 12.5px; font-weight: 600; }
+  .demo.shape span { width: 96px; height: 26px; border-radius: 0 0 12px 12px; }
+  .demo.line span { width: 96px; height: 5px; border-radius: 0 0 5px 5px; }
+  .demo.hidden span { display: none; }
+  @media (max-width: 960px) { .modes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .modes { grid-template-columns: 1fr; } }
+
+  /* CONCEPTS */
+  .concepts { background: var(--panel); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .concept { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .num { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--accent); margin-right: 10px; letter-spacing: 0; }
+  .concept dt { font-size: 21px; font-weight: 650; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .concept dd { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 860px) { .concepts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .concepts { grid-template-columns: 1fr; } }
+
+  /* TIPS */
+  .tips-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; }
+  .tips { list-style: none; counter-reset: t; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .tips li { counter-increment: t; display: flex; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: var(--bg-2); }
+  .tips li::before { content: counter(t, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px; padding-top: 2px; }
+  @media (max-width: 860px) { .tips-wrap { grid-template-columns: 1fr; gap: 0; } }
+
+  /* GUIDES */
+  .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .guide { overflow: hidden; display: flex; flex-direction: column; }
+  .guide img[src*='desktop'] { object-position: bottom; }
+  .guide-text { flex: 1; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .gtag { align-self: flex-start; font-family: var(--mono); font-size: 11.5px; color: var(--accent-2); border: 1px solid var(--line-2); padding: 2px 9px; border-radius: 6px; }
+  .guide h3 { font-size: 19px; }
+  .guide p { color: var(--muted); font-size: 15px; }
+  .soon { margin-top: auto; font-family: var(--mono); font-size: 12px; color: var(--accent-2); }
+  a.guide { transition: border-color .2s, transform .2s; }
+  a.guide:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  @media (max-width: 960px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .guide-grid { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 17.5px; font-weight: 550; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .plus { position: relative; flex: none; width: 14px; height: 14px; }
+  .plus::before, .plus::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: var(--muted); transition: transform .2s; }
+  .plus::after { transform: rotate(90deg); }
+  details[open] .plus::after { transform: rotate(0); }
+  .faq p { color: var(--muted); padding: 0 32px 22px 0; }
+  @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; gap: 0; } }
+
+  .arch-svg .cap { fill: #686682; font-size: 11.5px; letter-spacing: .06em; font-weight: 550; }
+  .arch-svg .cap.on { fill: #4534cf; }
+  .arch-svg .box { fill: #fff; stroke: #cfcde6; }
+  .arch-svg .t { fill: #17152b; font-weight: 600; }
+  .arch-svg .t2 { fill: #17152b; font-size: 13px; }
+  .arch-svg .s { fill: #514f6b; font-size: 12.5px; }
+  .arch-svg .ln { stroke: #8f8bb8; fill: none; stroke-width: 1.5; }
+
+  /* CTA */
+  .cta-final { padding: 40px 0 112px; }
+  .cta-box {
+    text-align: center; padding: 72px 24px; border-radius: 22px; border: 1px solid var(--line-2);
+    background: radial-gradient(600px 240px at 50% 0%, rgba(87,70,232,0.14), transparent 70%), var(--bg-2);
+  }
+  .cta-box h2 { font-size: clamp(30px, 4.6vw, 52px); }
+  .cta-box p { color: var(--muted); margin-top: 14px; font-size: 18px; }
+</style>
