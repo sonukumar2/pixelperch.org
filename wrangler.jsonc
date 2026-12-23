@@ -5,6 +5,10 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  "routes": [
+    { "pattern": "pixelperch.org", "custom_domain": true },
+    { "pattern": "www.pixelperch.org", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
