@@ -1,0 +1,21 @@
+---
+import Prose from '../layouts/Prose.astro';
+const repo = 'https://github.com/Rover1218/PixelPerch';
+---
+<Prose title="About this site" description="What pixelperch.org is, who makes the PixelPerch app, and how this independent educational site is put together.">
+  <p>pixelperch.org explains PixelPerch, a free and open-source app that adds a Dynamic Island style panel and an optional dock to Windows. The site was made for educational purposes only: to help people see what the app does and how to install it.</p>
+
+  <h2>Who makes PixelPerch</h2>
+  <p>PixelPerch is created by <a href="https://github.com/Rover1218" target="_blank" rel="noopener">Rover1218</a>, with help from contributors on GitHub. All credit for the app belongs to them. The code is in the <a href={repo} target="_blank" rel="noopener">PixelPerch repository</a>, under the <a href={`${repo}/blob/main/LICENSE`} target="_blank" rel="noopener">MIT licence</a>, Copyright (c) 2026 Rover1218.</p>
+
+  <h2>Who runs this site</h2>
+  <p>This site is run independently. Rover1218 did not make it, does not run it and has not endorsed it. We don’t develop the app or host its files: download buttons go to the project’s own GitHub releases or its Microsoft Store page.</p>
+
+  <h2>Where the content comes from</h2>
+  <ul>
+    <li><strong>Facts</strong> come from the project’s readme, release notes and source code.</li>
+    <li><strong>Pictures of the app</strong> come from the PixelPerch repository and are used under its MIT licence. The full licence is on our <a href="/disclaimer#licence">disclaimer page</a>.</li>
+    <li><strong>The writing and page design</strong> are our own.</li>
+  </ul>
+  <p>PixelPerch changes often, so a detail here can fall behind. If you find a mistake, <a href="/contact">please tell us</a>.</p>
+</Prose>

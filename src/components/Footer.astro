@@ -4,21 +4,21 @@ const year = new Date().getFullYear();
 const repo = 'https://github.com/Rover1218/PixelPerch';
 const cols = [
   {
-    title: 'On this page',
+    title: 'Overview',
     links: [
-      { href: '#what', label: 'What is PixelPerch' },
-      { href: '#features', label: 'Features' },
-      { href: '#tabs', label: 'Every tab' },
-      { href: '#closed', label: 'The closed island' },
+      { href: '/#what', label: 'What is PixelPerch' },
+      { href: '/#features', label: 'Features' },
+      { href: '/#tabs', label: 'Every tab' },
+      { href: '/#closed', label: 'The closed island' },
     ],
   },
   {
     title: 'Get going',
     links: [
-      { href: '#install', label: 'Install' },
-      { href: '#dock', label: 'Core concepts' },
-      { href: '#tips', label: 'Tips' },
-      { href: '#faq', label: 'FAQ' },
+      { href: '/#install', label: 'Install' },
+      { href: '/#dock', label: 'Core concepts' },
+      { href: '/#tips', label: 'Tips' },
+      { href: '/#faq', label: 'FAQ' },
     ],
   },
   {
@@ -28,6 +28,16 @@ const cols = [
       { href: `${repo}/releases`, label: 'Releases', ext: true },
       { href: `${repo}/issues`, label: 'Issues', ext: true },
       { href: `${repo}/blob/HEAD/PRIVACY.md`, label: 'App privacy page', ext: true },
+    ],
+  },
+  {
+    title: 'This site',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact us' },
+      { href: '/privacy', label: 'Privacy policy' },
+      { href: '/disclaimer', label: 'Disclaimer' },
+      { href: '/terms', label: 'Terms and conditions' },
     ],
   },
 ];
@@ -63,7 +73,7 @@ const cols = [
 
 <style>
   .site-footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 64px 0 32px; }
-  .top { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
+  .top { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
   .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; }
   .about p { color: var(--muted); font-size: 14.5px; margin-top: 14px; max-width: 300px; }
   h3 { font-size: 13px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 500; margin-bottom: 14px; }
@@ -75,7 +85,7 @@ const cols = [
   .notice a { text-decoration: underline; text-underline-offset: 3px; }
   .copy { color: var(--dim); font-size: 13px; font-family: var(--mono); white-space: nowrap; }
   @media (max-width: 1080px) {
-    .top { grid-template-columns: repeat(3, 1fr); }
+    .top { grid-template-columns: repeat(4, 1fr); }
     .about { grid-column: 1 / -1; }
   }
   @media (max-width: 860px) {

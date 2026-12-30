@@ -1,0 +1,20 @@
+---
+import Prose from '../layouts/Prose.astro';
+const site = 'https://github.com/sonukumar2/pixelperch.org/issues';
+const app = 'https://github.com/Rover1218/PixelPerch/issues';
+---
+<Prose title="Contact us" description="How to report a mistake on pixelperch.org, and where to get help with the PixelPerch app itself.">
+  <h2>About this website</h2>
+  <p>For a mistake, a broken link, or a question about content or credit, <a href={`${site}/new`} target="_blank" rel="noopener">open an issue on this site’s GitHub page</a>. Please include the page address and what should change.</p>
+  <p>You need a free GitHub account. Issues are public, so don’t post passwords, private calendar links or other personal details.</p>
+
+  <h2>About the PixelPerch app</h2>
+  <p>We don’t make the app, so we can’t fix bugs, add features or help with a Microsoft Store purchase.</p>
+  <ul>
+    <li><strong>Bugs and ideas:</strong> use the <a href={app} target="_blank" rel="noopener">PixelPerch issue tracker</a>, run by its author, Rover1218.</li>
+    <li><strong>Store payments and refunds:</strong> contact Microsoft.</li>
+  </ul>
+
+  <h2>For the author of PixelPerch</h2>
+  <p>If you are Rover1218 or a contributor and want something corrected, credited differently or removed, open an issue in the same place and we will look at it first.</p>
+</Prose>

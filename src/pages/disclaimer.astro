@@ -1,0 +1,23 @@
+---
+import Prose from '../layouts/Prose.astro';
+import licence from '../assets/LICENSE-PixelPerch.txt?raw';
+// Joins the hard-wrapped lines so the text wraps on phones; the words are unchanged.
+const licenceText = licence.replace(/\r/g, '').trim().replace(/([^\n])\n(?=[^\n])/g, '$1 ');
+const repo = 'https://github.com/Rover1218/PixelPerch';
+---
+<Prose title="Disclaimer" description="pixelperch.org is an independent educational site. PixelPerch is made by Rover1218 and released under the MIT licence.">
+  <h2>For educational purposes only</h2>
+  <p>pixelperch.org is an independent website made only for educational purposes. It is not the PixelPerch project’s own website, and it is not affiliated with, authorised by or endorsed by Rover1218, the project’s contributors, Microsoft or Apple.</p>
+
+  <h2>Author and ownership</h2>
+  <p>The PixelPerch app, its code and its pictures are the work of <a href="https://github.com/Rover1218" target="_blank" rel="noopener">Rover1218</a> and the project’s contributors. We claim no ownership of them. The original project is at <a href={repo} target="_blank" rel="noopener">github.com/Rover1218/PixelPerch</a>.</p>
+  <p>Windows and Microsoft Store are trademarks of Microsoft. Dynamic Island is a trademark of Apple. Other names and logos, including those visible in the app’s pictures, belong to their owners. We use them only to describe the app.</p>
+
+  <h2>Accuracy and risk</h2>
+  <p>We try to keep the information correct, but the app changes often and a page may be out of date. Check the project’s own readme and releases before you install or change anything. You use the app and the information here at your own risk.</p>
+  <p>Nothing here is a promise that the app is safe for your PC, and nothing here is security, legal or other professional advice.</p>
+
+  <h2 id="licence">PixelPerch licence</h2>
+  <p>PixelPerch is released under the MIT licence. It allows anyone to use, copy and share the software and its files as long as the copyright and licence notice stay with them. The pictures of the app on this site are used under that licence, which is shown here in full:</p>
+  <pre class="licence">{licenceText}</pre>
+</Prose>

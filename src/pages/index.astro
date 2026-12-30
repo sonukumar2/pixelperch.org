@@ -151,6 +151,7 @@ const jsonLd = [
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container hero-inner">
+      <p class="eyebrow guide-label">Unofficial guide</p>
       <a class="pill" href={repo} target="_blank" rel="noopener">
         <span class="dot"></span> Free &amp; open source · MIT · 2k+ stars <span class="arrow">→</span>
       </a>
@@ -160,7 +161,7 @@ const jsonLd = [
       </h1>
       <p class="lede">
         PixelPerch puts music, search, clipboard, reminders and quick settings in one small pill at the top
-        of your screen. This is an unofficial guide to what it does and how to set it up.
+        of your screen. Here is what it does and how to set it up.
       </p>
       <div class="cta-row">
         <a href="#install" class="btn btn-primary">Install PixelPerch</a>
@@ -481,6 +482,8 @@ const jsonLd = [
     mask-image: radial-gradient(ellipse 70% 55% at 50% 20%, #000 30%, transparent 75%);
   }
   .hero-inner { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .guide-label { margin-bottom: 18px; font-size: 14px; font-weight: 600; }
+  .guide-label::after { content: ''; width: 18px; height: 1px; background: currentColor; }
   .pill {
     display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px;
     border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, 0.8);
