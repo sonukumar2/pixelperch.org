@@ -42,15 +42,15 @@ const cols = [
   },
 ];
 ---
-<footer class="site-footer">
-  <div class="container">
-    <div class="top">
-      <div class="about">
-        <a href="/" class="brand"><Logo size={26} /><span>PixelPerch</span></a>
+<footer class="dock-base">
+  <div class="frame">
+    <div class="base-rows">
+      <div class="base-intro">
+        <a href="/" class="perch-mark"><Logo size={26} /><span>PixelPerch</span></a>
         <p>A plain guide to the Dynamic Island and dock for Windows, made for learning.</p>
       </div>
       {cols.map((c) => (
-        <div class="col">
+        <div class="base-list">
           <h3>{c.title}</h3>
           <ul>
             {c.links.map((l) => (
@@ -62,35 +62,35 @@ const cols = [
         </div>
       ))}
     </div>
-    <div class="bottom">
-      <p class="notice">
+    <div class="base-line">
+      <p class="credit-text">
         pixelperch.org is an independent site for educational purposes. It is not affiliated with or endorsed by the PixelPerch project, Microsoft or Apple. The app and its pictures are by <a href="https://github.com/Rover1218/PixelPerch" target="_blank" rel="noopener">Rover1218</a>, under the MIT licence. This site uses Google Analytics to count visits.
       </p>
-      <p class="copy">© {year} pixelperch.org</p>
+      <p class="credit-year">© {year} pixelperch.org</p>
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 64px 0 32px; }
-  .top { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; }
-  .about p { color: var(--muted); font-size: 14.5px; margin-top: 14px; max-width: 300px; }
+  .dock-base { border-top: 1px solid var(--line); background: var(--bg-2); padding: 64px 0 32px; }
+  .base-rows { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; }
+  .perch-mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; }
+  .base-intro p { color: var(--muted); font-size: 14.5px; margin-top: 14px; max-width: 300px; }
   h3 { font-size: 13px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 500; margin-bottom: 14px; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
   li a { color: var(--muted); font-size: 14.5px; }
   li a:hover { color: var(--text); }
-  .bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
-  .notice { color: var(--dim); font-size: 13px; max-width: 760px; }
-  .notice a { text-decoration: underline; text-underline-offset: 3px; }
-  .copy { color: var(--dim); font-size: 13px; font-family: var(--mono); white-space: nowrap; }
+  .base-line { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
+  .credit-text { color: var(--dim); font-size: 13px; max-width: 760px; }
+  .credit-text a { text-decoration: underline; text-underline-offset: 3px; }
+  .credit-year { color: var(--dim); font-size: 13px; font-family: var(--mono); white-space: nowrap; }
   @media (max-width: 1080px) {
-    .top { grid-template-columns: repeat(4, 1fr); }
-    .about { grid-column: 1 / -1; }
+    .base-rows { grid-template-columns: repeat(4, 1fr); }
+    .base-intro { grid-column: 1 / -1; }
   }
   @media (max-width: 860px) {
-    .top { grid-template-columns: 1fr 1fr; }
-    .about { grid-column: 1 / -1; }
-    .bottom { flex-direction: column; }
+    .base-rows { grid-template-columns: 1fr 1fr; }
+    .base-intro { grid-column: 1 / -1; }
+    .base-line { flex-direction: column; }
   }
 </style>
